@@ -1,0 +1,29 @@
+-- DRAFT — not applied; requires owner approval, a backup, and production access
+-- Read-only audit before and after the proposed transaction.
+SELECT COUNT(*) AS legacy_superadmin_count
+FROM users
+WHERE role = 'superadmin';
+
+SELECT COUNT(*) AS unrevoked_legacy_mobile_sessions
+FROM mobile_sessions AS ms
+JOIN users AS u ON u.id = ms.user_id
+WHERE u.role = 'superadmin' AND ms.revoked_at IS NULL;
+
+-- Before approval, review linked Google identities, password recovery, and
+-- customer or admin records. The demotion below alone does not permanently
+-- prevent these accounts from regaining access through normal user flows.
+-- Retain the audited IDs securely so revocation can be verified after demotion.
+-- START TRANSACTION;
+-- SELECT id FROM users WHERE role = 'superadmin' FOR UPDATE;
+-- UPDATE mobile_sessions AS ms
+-- JOIN users AS u ON u.id = ms.user_id
+-- SET ms.revoked_at = NOW()
+-- WHERE u.role = 'superadmin' AND ms.revoked_at IS NULL;
+-- UPDATE users
+-- SET role = 'user', password_hash = '', reset_token = NULL, reset_token_expires = NULL
+-- WHERE role = 'superadmin';
+-- COMMIT;
+
+-- Future schema change. Run only after verifying the transaction above,
+-- including mobile-session revocation for the audited IDs.
+-- ALTER TABLE users MODIFY role ENUM('admin','user','staff');

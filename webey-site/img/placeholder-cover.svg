@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Webey placeholder cover">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a30"/>
+      <stop offset="0.55" stop-color="#0d3d45"/>
+      <stop offset="1" stop-color="#0b8a96"/>
+    </linearGradient>
+    <radialGradient id="a" cx="0.2" cy="0.15" r="0.6"><stop offset="0" stop-color="#0ea5b3" stop-opacity="0.55"/><stop offset="1" stop-color="#0ea5b3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="0.85" cy="0.85" r="0.55"><stop offset="0" stop-color="#0ea5b3" stop-opacity="0.45"/><stop offset="1" stop-color="#0ea5b3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <rect width="1200" height="800" fill="url(#a)"/>
+  <rect width="1200" height="800" fill="url(#b)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <path d="M-200 900 L700 -100"/><path d="M-80 900 L820 -100"/><path d="M40 900 L940 -100"/>
+    <path d="M160 900 L1060 -100"/><path d="M280 900 L1180 -100"/><path d="M400 900 L1300 -100"/>
+  </g>
+</svg>
